@@ -2,7 +2,7 @@
 
 Aplicação web que lista os 151 Pokémon da primeira geração, com busca, filtros, detalhes de cada Pokémon e marcação de favoritos e capturados. Projeto de estudo desenvolvido do zero com HTML, CSS, JavaScript e Bootstrap.
 
-**Acesse:**  [henriquebfernandes.github.io.](https://henriquebfernandes.github.io/pokedex-web/)
+**Acesse:** <https://henriquebfernandes.github.io/pokedex-web/>
 
 ## Funcionalidades
 
