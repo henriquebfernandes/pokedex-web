@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokédex Web | Pokédex</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-pokedex">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">Pokédex Web</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="pokedex.html">Pokédex</a></li>
+            <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container my-5 flex-grow-1">
+    <h1>Pokédex</h1>
+
+    <section class="row g-3 mb-4 align-items-end" aria-label="Busca e filtros">
+      <div class="col-12 col-md-6">
+        <label for="busca" class="form-label">Buscar por nome ou número</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+          <input type="search" id="busca" class="form-control" placeholder="Ex.: pikachu ou 25">
+        </div>
+      </div>
+      <div class="col-12 col-md-3">
+        <label for="filtro-tipo" class="form-label">Tipo</label>
+        <select id="filtro-tipo" class="form-select">
+          <option value="">Todos</option>
+        </select>
+      </div>
+      <div class="col-12 col-md-3">
+        <div class="form-check form-switch">
+          <input class="form-check-input filtro-marcacao marcacao-favoritos" type="checkbox" role="switch" id="so-favoritos">
+          <label class="form-check-label" for="so-favoritos"><i class="bi bi-star-fill icone-marcacao marcacao-favoritos" aria-hidden="true"></i> Só favoritos</label>
+        </div>
+        <div class="form-check form-switch">
+          <input class="form-check-input filtro-marcacao marcacao-capturados" type="checkbox" role="switch" id="so-capturados">
+          <label class="form-check-label" for="so-capturados"><i class="bi bi-check-circle-fill icone-marcacao marcacao-capturados" aria-hidden="true"></i> Só capturados</label>
+        </div>
+      </div>
+    </section>
+
+    <div id="mensagem" class="text-center my-4" role="status">
+      <div class="spinner-border" aria-hidden="true"></div>
+      <span class="visually-hidden">Carregando...</span>
+    </div>
+
+    <section id="lista-pokemons" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4" aria-label="Lista de Pokémon"></section>
+  </main>
+
+  <div class="modal fade modal-pokemon" id="modal-pokemon" tabindex="-1" aria-labelledby="modal-titulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5 text-capitalize" id="modal-titulo"></h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <img id="modal-imagem" class="img-fluid d-block mx-auto" width="250" height="250" alt="">
+          <p id="modal-tipos"></p>
+          <p>Altura: <span id="modal-altura"></span> m · Peso: <span id="modal-peso"></span> kg</p>
+          <p class="text-capitalize">Habilidades: <span id="modal-habilidades"></span></p>
+          <div id="modal-stats"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-top py-3">
+    <div class="container text-center">
+      <small>Projeto de estudo. Dados da <a href="https://pokeapi.co" target="_blank" rel="noopener">PokéAPI</a>. Pokémon é marca de seus respectivos donos.</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/pokedex.js"></script>
+</body>
+</html>

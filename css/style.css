@@ -1,0 +1,125 @@
+/* Cores do site */
+:root {
+  --vermelho: #dc0a2d;
+  --vermelho-escuro: #a00820;
+  --sombra: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+body { background-color: #f2f2f2; }
+
+/* Navbar vermelha */
+.navbar-pokedex { background-color: var(--vermelho); }
+
+.navbar-pokedex .navbar-brand,
+.navbar-pokedex .nav-link,
+.navbar-pokedex .nav-link:hover,
+.navbar-pokedex .nav-link.active { color: #fff; }
+
+.navbar-pokedex .navbar-brand { font-weight: 700; }
+
+.navbar-pokedex .nav-link.active {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.navbar-pokedex .navbar-toggler { border-color: rgba(255, 255, 255, 0.6); }
+.navbar-pokedex .navbar-toggler-icon { filter: invert(1); }
+
+/* Botão principal vermelho */
+.btn-pokedex {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--vermelho);
+  --bs-btn-border-color: var(--vermelho);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--vermelho-escuro);
+  --bs-btn-hover-border-color: var(--vermelho-escuro);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--vermelho-escuro);
+  --bs-btn-active-border-color: var(--vermelho-escuro);
+}
+
+/* Caixa branca usada no carousel e na página Sobre */
+.painel {
+  background-color: #fff;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: var(--sombra);
+}
+
+/* Cards dos Pokémon */
+.card-pokemon {
+  --bs-card-border-width: 0;
+  --bs-card-border-radius: 1rem;
+  box-shadow: var(--sombra);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-pokemon:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.card-pokemon .card-img-top {
+  background-color: #f6f6f6;
+  padding: 1rem;
+  object-fit: contain; /* não distorce a imagem quando o card fica largo */
+}
+
+/* Modal de detalhes */
+.modal-pokemon .modal-header {
+  background-color: var(--vermelho);
+  color: #fff;
+}
+
+/* Cores dos tipos de Pokémon (badges) */
+.tipo { color: #212529; }
+
+.tipo-normal { background-color: #a8a77a; }
+.tipo-fire { background-color: #ee8130; }
+.tipo-water { background-color: #6390f0; }
+.tipo-grass { background-color: #7ac74c; }
+.tipo-electric { background-color: #f7d02c; }
+.tipo-ice { background-color: #96d9d6; }
+.tipo-fighting { background-color: #c22e28; }
+.tipo-poison { background-color: #a33ea1; }
+.tipo-ground { background-color: #e2bf65; }
+.tipo-flying { background-color: #a98ff3; }
+.tipo-psychic { background-color: #f95587; }
+.tipo-bug { background-color: #a6b91a; }
+.tipo-rock { background-color: #b6a136; }
+.tipo-ghost { background-color: #735797; }
+.tipo-dragon { background-color: #6f35fc; }
+.tipo-steel { background-color: #b7b7ce; }
+.tipo-fairy { background-color: #d685ad; }
+
+/* Texto branco nos tipos de cor escura, para manter o contraste */
+.tipo-fighting,
+.tipo-poison,
+.tipo-ghost,
+.tipo-dragon { color: #fff; }
+
+/* Cores das marcações (favorito e capturado), usadas nos cards e nos filtros */
+.marcacao-favoritos { --cor: #e6a700; }
+.marcacao-capturados { --cor: #198754; }
+
+/* Botões de favorito e capturado nos cards: só o ícone, que muda de cor */
+.btn-marcacao {
+  --bs-btn-color: #6c757d;
+  --bs-btn-hover-color: var(--cor);
+  --bs-btn-active-color: var(--cor);
+  --bs-btn-active-border-color: transparent;
+}
+
+.btn-marcacao[aria-pressed="true"] { --bs-btn-color: var(--cor); }
+
+/* Ícone maior sem aumentar a altura do botão */
+.btn-marcacao i { font-size: 1.2rem; line-height: 0; }
+.btn-marcacao i::before { vertical-align: middle; }
+
+/* Filtros "Só favoritos" e "Só capturados" */
+.icone-marcacao { color: var(--cor); }
+
+.filtro-marcacao:checked {
+  background-color: var(--cor);
+  border-color: var(--cor);
+}
